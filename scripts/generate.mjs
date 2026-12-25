@@ -183,7 +183,9 @@ async function main() {
     await writeFile(path.join(ROOT, asset), renderProjectCard(project, theme), 'utf8');
   }
 
-  const cityUrl = `https://${data.user.login.toLowerCase()}.github.io/city/`;
+  // GitHub Pages for the profile repository: https://<user>.github.io/<repo>/city/
+  const repoName = config.pagesRepo || data.user.login;
+  const cityUrl = config.cityUrl || `https://${data.user.login.toLowerCase()}.github.io/${repoName}/city/`;
   const cityPage = renderCityPage({ citySvg, username: data.user.login, stats });
   await mkdir(path.join(ROOT, 'city'), { recursive: true });
   await writeFile(path.join(ROOT, 'city', 'index.html'), cityPage, 'utf8');
