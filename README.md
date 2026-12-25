@@ -7,9 +7,9 @@ The monitor scrolls my latest public commits; the shelf holds a book for each la
 ## The city I built this year
 
 <div align="center">
-  <img src="assets/contribution-city.svg" alt="Isometric pixel-art city of my GitHub contributions: 16 contributions on 10 active days" width="100%" />
+  <a href="https://gimshi.github.io/city/"><img src="assets/contribution-city.svg" alt="Isometric pixel-art city of my GitHub contributions: 17 contributions on 11 active days" width="100%" /></a>
   <br />
-  <sub>Every building is a day; taller means more contributions.</sub>
+  <sub>Every building is a day; taller means more contributions. <a href="https://gimshi.github.io/city/">Open the city and hover a building</a> to see the day and the contribution count.</sub>
 </div>
 
 ## GitHub
@@ -29,7 +29,7 @@ The monitor scrolls my latest public commits; the shelf holds a book for each la
 </table>
 
 <div align="center">
-  <img src="assets/stats.svg" alt="Statistics: 16 contributions, 214 public commits, 0 stars, 3 day best streak" width="100%" />
+  <img src="assets/stats.svg" alt="Statistics: 17 contributions, 293 public commits, 0 stars, 3 day best streak" width="100%" />
 </div>
 
 ## Projects

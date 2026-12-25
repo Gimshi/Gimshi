@@ -23,7 +23,7 @@ export function projectAssetPath(repoName) {
   return `assets/project-${slugify(repoName)}.svg`;
 }
 
-export function renderPreview({ config, data, projects, stats, generatedAt, avatarSrc }) {
+export function renderPreview({ config, data, projects, stats, generatedAt, avatarSrc, cityUrl = '../city/index.html' }) {
   const theme = config.theme || {};
   const name = config.displayName || data.user.name;
   const login = data.user.login;
@@ -151,8 +151,8 @@ export function renderPreview({ config, data, projects, stats, generatedAt, avat
         <section>
           <h2>The city I built this year</h2>
           <div class="city-wrap">
-            <img src="../assets/contribution-city.svg" alt="Isometric pixel-art contribution city: ${esc(total)} contributions on ${esc(String(stats.activeDays))} active days" />
-            <p class="caption">Every building is a day; taller means more contributions.</p>
+            <a href="${esc(cityUrl)}"><img src="../assets/contribution-city.svg" alt="Isometric pixel-art contribution city: ${esc(total)} contributions on ${esc(String(stats.activeDays))} active days" /></a>
+            <p class="caption">Every building is a day; taller means more contributions. <a href="${esc(cityUrl)}" style="color: #9fd8cf">Open the city and hover a building</a> to see the day and the contribution count.</p>
           </div>
         </section>
 

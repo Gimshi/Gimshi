@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { fetchAvatar, fetchGithubData, pickProjects } from './lib/github.mjs';
 import { renderBanner } from './lib/banner.mjs';
 import { renderCity } from './lib/city.mjs';
+import { renderCityPage } from './lib/city-page.mjs';
 import { renderProjectCard, renderStats } from './lib/cards.mjs';
 import { projectAssetPath, renderPreview } from './lib/preview.mjs';
 import { esc } from './lib/theme.mjs';
@@ -41,7 +42,7 @@ function getSocials(config) {
   return socials;
 }
 
-function renderReadme({ config, data, projects, stats, generatedAt, avatarSrc }) {
+function renderReadme({ config, data, projects, stats, generatedAt, avatarSrc, cityUrl }) {
   const name = config.displayName || data.user.name;
   const roles = config.roles || data.user.bio || '';
   const socials = getSocials(config);
@@ -78,9 +79,9 @@ ${esc(config.tagline || '')}
 ## The city I built this year
 
 <div align="center">
-  <img src="assets/contribution-city.svg" alt="Isometric pixel-art city of my GitHub contributions: ${esc(total)} contributions on ${esc(String(stats.activeDays))} active days" width="100%" />
+  <a href="${esc(cityUrl)}"><img src="assets/contribution-city.svg" alt="Isometric pixel-art city of my GitHub contributions: ${esc(total)} contributions on ${esc(String(stats.activeDays))} active days" width="100%" /></a>
   <br />
-  <sub>Every building is a day; taller means more contributions.</sub>
+  <sub>Every building is a day; taller means more contributions. <a href="${esc(cityUrl)}">Open the city and hover a building</a> to see the day and the contribution count.</sub>
 </div>
 
 ## GitHub
@@ -182,7 +183,12 @@ async function main() {
     await writeFile(path.join(ROOT, asset), renderProjectCard(project, theme), 'utf8');
   }
 
-  const readme = renderReadme({ config, data, projects, stats, generatedAt, avatarSrc });
+  const cityUrl = `https://${data.user.login.toLowerCase()}.github.io/city/`;
+  const cityPage = renderCityPage({ citySvg, username: data.user.login, stats });
+  await mkdir(path.join(ROOT, 'city'), { recursive: true });
+  await writeFile(path.join(ROOT, 'city', 'index.html'), cityPage, 'utf8');
+
+  const readme = renderReadme({ config, data, projects, stats, generatedAt, avatarSrc, cityUrl });
   await writeFile(path.join(ROOT, 'README.md'), readme, 'utf8');
 
   const previewHtml = renderPreview({
@@ -192,6 +198,7 @@ async function main() {
     stats,
     generatedAt,
     avatarSrc,
+    cityUrl: '../city/index.html',
   });
   await writeFile(path.join(PREVIEW, 'index.html'), previewHtml, 'utf8');
 
@@ -203,7 +210,7 @@ async function main() {
   console.log(`  Projects:      ${projects.map((project) => project.repo.name).join(', ') || 'none'}`);
   console.log(`  Languages:     ${data.topLanguages.map((language) => language.name).join(', ') || 'none'}`);
   console.log('');
-  console.log('Wrote README.md, assets/*.svg, preview/index.html');
+  console.log('Wrote README.md, assets/*.svg, city/index.html, preview/index.html');
 }
 
 main().catch((error) => {

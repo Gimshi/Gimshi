@@ -66,6 +66,17 @@ function dayOfMonth(dateString) {
   return Number.isNaN(date.getTime()) ? '?' : date.getUTCDate();
 }
 
+function humanDate(dateString) {
+  const date = new Date(`${dateString}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return dateString;
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
+
 function updateLabel(date) {
   const formatter = new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
@@ -170,7 +181,8 @@ function buildBuilding(cell, x, y, busiestDate) {
     );
   }
 
-  return `<g transform="translate(${x} ${y})"><title>${esc(cell.date)}: ${cell.count} contribution${cell.count === 1 ? '' : 's'}</title>${parts.join('')}</g>`;
+  const tip = `${humanDate(cell.date)} \u2014 ${cell.count} contribution${cell.count === 1 ? '' : 's'}`;
+  return `<g transform="translate(${x} ${y})" data-date="${esc(cell.date)}" data-count="${cell.count}" data-tip="${esc(tip)}"><title>${esc(tip)}</title>${parts.join('')}</g>`;
 }
 
 function buildTree(cell, x, y) {
