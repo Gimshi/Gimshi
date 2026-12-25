@@ -1,0 +1,36 @@
+{
+  "username": "Gimshi",
+  "displayName": "Gideon Miracle Sihombing",
+  "bannerName": "GIDEON MIRACLE S",
+  "roles": "Jupyter Notebook developer. Working on JCB_v2 right now.",
+  "tagline": "The monitor scrolls my latest public commits; the shelf holds a book for each language I write.",
+  "website": "",
+  "socials": [
+    { "label": "GitHub", "url": "https://github.com/Gimshi" }
+  ],
+  "featuredProjects": [
+    {
+      "repo": "JCB_v2",
+      "description": "A project in progress."
+    },
+    {
+      "repo": "Pemdek-4",
+      "description": "UAS Pemdek Kel 4 codenya"
+    },
+    {
+      "repo": "data-raya-pemograman",
+      "description": "Kumpulan tugas-tugas koding."
+    },
+    {
+      "repo": "laptopdiag-kelompok9",
+      "description": "Repository untuk AI model laptopdiag-kelompok9."
+    }
+  ],
+  "theme": {
+    "accent": "#6ff2d6",
+    "ink": "#eafff8",
+    "muted": "#86cfc4",
+    "panel": "#0b141b",
+    "border": "#1c2b36"
+  }
+}

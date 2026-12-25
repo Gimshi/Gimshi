@@ -1,0 +1,14 @@
+{
+  "name": "pixel-contribution-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An animated pixel-art GitHub profile README with an isometric contribution city.",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
