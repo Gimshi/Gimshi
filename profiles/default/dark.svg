@@ -1,0 +1,122 @@
+
+<svg width="800" height="1596" viewBox="0 0 800 1596" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Teko:wght@500;600;700&amp;family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Fira+Code:wght@300..700&amp;family=Inter+Tight:ital,wght@0,100..900;1,100..900&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Outfit:wght@100..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Roboto:ital,wght@0,100..900;1,100..900&amp;family=Space+Grotesk:wght@300..700&amp;display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    text {
+      user-select: none;
+    }
+
+    .gitascii-canvas-bg {
+      fill: #0d1117;
+      transition: fill 0.3s ease;
+    }
+
+    @media (prefers-color-scheme: light) {
+      .gitascii-canvas-bg {
+        fill: #ffffff !important;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .gitascii-canvas-bg {
+        fill: #0d1117 !important;
+      }
+    }
+  </style>
+
+  <rect class="" width="800" height="1596" fill="#0B0B0D" rx="16" />
+
+  
+    <g transform="translate(16, 16)" id="widget-widget_1798389286035_0">
+
+      
+      
+      <rect class="" x="0" y="0" width="768" height="190" fill="#0B0B0D" stroke="#2D0F59" stroke-width="1" rx="16" />
+      
+      <text x="24" y="36" font-family="'Inter Tight', sans-serif" font-size="14" fill="#FFFFFF">WRAPPED-INTRO</text>
+  
+    </g>
+  
+
+    <g transform="translate(16, 222)" id="widget-widget_1798389286035_1">
+
+      
+      
+      <rect class="" x="0" y="0" width="476" height="340" fill="#0B0B0D" stroke="#2D0F59" stroke-width="1" rx="16" />
+      
+      <text x="24" y="36" font-family="'Inter Tight', sans-serif" font-size="14" fill="#FFFFFF">WRAPPED-TOP-LANGUAGES</text>
+  
+    </g>
+  
+
+    <g transform="translate(508, 222)" id="widget-widget_1798389286035_2">
+
+      
+      
+      <rect class="" x="0" y="0" width="276" height="340" fill="#0B0B0D" stroke="#2D0F59" stroke-width="1" rx="16" />
+      
+      <text x="24" y="36" font-family="'Inter Tight', sans-serif" font-size="14" fill="#FFFFFF">WRAPPED-RECEIPT</text>
+  
+    </g>
+  
+
+    <g transform="translate(16, 578)" id="widget-widget_1798389286035_3">
+
+      
+      
+      <rect class="" x="0" y="0" width="768" height="210" fill="#0B0B0D" stroke="#2D0F59" stroke-width="1" rx="16" />
+      
+      <text x="24" y="36" font-family="'Inter Tight', sans-serif" font-size="14" fill="#FFFFFF">WRAPPED-TOTAL-COMMITS</text>
+  
+    </g>
+  
+
+    <g transform="translate(16, 804)" id="widget-widget_1798389286035_4">
+
+      
+      
+      <rect class="" x="0" y="0" width="376" height="250" fill="#0B0B0D" stroke="#2D0F59" stroke-width="1" rx="16" />
+      
+      <text x="24" y="36" font-family="'Inter Tight', sans-serif" font-size="14" fill="#FFFFFF">WRAPPED-PERSONA</text>
+  
+    </g>
+  
+
+    <g transform="translate(408, 804)" id="widget-widget_1798389286035_5">
+
+      
+      
+      <rect class="" x="0" y="0" width="376" height="250" fill="#0B0B0D" stroke="#2D0F59" stroke-width="1" rx="16" />
+      
+      <text x="24" y="36" font-family="'Inter Tight', sans-serif" font-size="14" fill="#FFFFFF">WRAPPED-TOP-REPO</text>
+  
+    </g>
+  
+
+    <g transform="translate(16, 1070)" id="widget-widget_1798389286035_6">
+
+      
+      
+      <rect class="" x="0" y="0" width="768" height="244" fill="#0B0B0D" stroke="#2D0F59" stroke-width="1" rx="16" />
+      
+      <text x="24" y="36" font-family="'Inter Tight', sans-serif" font-size="14" fill="#FFFFFF">WRAPPED-ERAS</text>
+  
+    </g>
+  
+
+    <g transform="translate(16, 1330)" id="widget-widget_1798389286035_7">
+
+      
+      
+      <rect class="" x="0" y="0" width="768" height="250" fill="#0B0B0D" stroke="#2D0F59" stroke-width="1" rx="16" />
+      
+      <text x="24" y="36" font-family="'Inter Tight', sans-serif" font-size="14" fill="#FFFFFF">WRAPPED-SUMMARY</text>
+  
+    </g>
+  
+</svg>
