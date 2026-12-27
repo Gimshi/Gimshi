@@ -33,6 +33,8 @@ export function renderPreview({ config, data, projects, stats, generatedAt, avat
   const commits = data.commitTotal === null ? 'N/A' : data.commitTotal.toLocaleString('en-US');
   const stars = data.stars.toLocaleString('en-US');
   const avatarUrl = avatarSrc.startsWith('http') ? avatarSrc : `../${avatarSrc}`;
+  const gitasciiRepo = `${login.toLowerCase()}/${config.pagesRepo || login}`;
+  const gitasciiBase = `https://raw.githubusercontent.com/${gitasciiRepo}/gitascii/profiles/default`;
   const cards = projects
     .map(
       (project) => `<a class="project" href="${esc(project.repo.html_url)}" target="_blank" rel="noopener">
@@ -145,7 +147,8 @@ export function renderPreview({ config, data, projects, stats, generatedAt, avat
         <span class="pill">Preview</span>
       </div>
       <article class="readme">
-        <img class="banner" src="../assets/pixel-studio.svg" alt="Animated pixel-art studio banner for ${esc(name)}" />
+        <img class="banner" src="https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif" alt="Banner" />
+        <img class="banner" style="margin-top: 16px;" src="../assets/pixel-studio.svg" alt="Animated pixel-art studio banner for ${esc(name)}" />
         <p class="tagline">${esc(config.tagline || '')}</p>
 
         <section>
@@ -153,6 +156,18 @@ export function renderPreview({ config, data, projects, stats, generatedAt, avat
           <div class="city-wrap">
             <a href="${esc(cityUrl)}"><img src="../assets/contribution-city.svg" alt="Isometric pixel-art contribution city: ${esc(total)} contributions on ${esc(String(stats.activeDays))} active days" /></a>
             <p class="caption">Every building is a day; taller means more contributions. <a href="${esc(cityUrl)}" style="color: #9fd8cf">Open the city and hover a building</a> to see the day and the contribution count.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>GitHub Wrapped</h2>
+          <div class="city-wrap">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="${esc(gitasciiBase)}/dark.svg" />
+              <source media="(prefers-color-scheme: light)" srcset="${esc(gitasciiBase)}/light.svg" />
+              <img src="${esc(gitasciiBase)}/dark.svg" alt="GitAscii Profile" />
+            </picture>
+            <p class="caption">GitHub Wrapped by <a href="https://gitascii.com/" style="color: #d9c8ff">GitAscii</a>. <a href="https://gitascii.com/api/Gimshi?preset=1&amp;template=wrapped" style="color: #d9c8ff">Open the live preview</a>.</p>
           </div>
         </section>
 

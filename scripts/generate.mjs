@@ -70,7 +70,14 @@ function renderReadme({ config, data, projects, stats, generatedAt, avatarSrc, c
   const footerLinks = socials.map((social) => `<a href="${esc(social.url)}">${esc(social.label)}</a>`).join(' · ');
   const footer = `${footerLinks ? `${footerLinks} · ` : ''}Last built ${esc(formatDate(generatedAt))}`;
 
+  const gitasciiRepo = `${data.user.login.toLowerCase()}/${config.pagesRepo || data.user.login}`;
+  const gitasciiBase = `https://raw.githubusercontent.com/${gitasciiRepo}/gitascii/profiles/default`;
+
   return `<div align="center">
+  <img src="https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif" alt="Banner" width="100%" />
+</div>
+
+<div align="center">
   <img src="assets/pixel-studio.svg" alt="Animated pixel-art studio banner for ${esc(name)}" width="100%" />
 </div>
 
@@ -82,6 +89,18 @@ ${esc(config.tagline || '')}
   <a href="${esc(cityUrl)}"><img src="assets/contribution-city.svg" alt="Isometric pixel-art city of my GitHub contributions: ${esc(total)} contributions on ${esc(String(stats.activeDays))} active days" width="100%" /></a>
   <br />
   <sub>Every building is a day; taller means more contributions. <a href="${esc(cityUrl)}">Open the city and hover a building</a> to see the day and the contribution count.</sub>
+</div>
+
+## GitHub Wrapped
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="${esc(gitasciiBase)}/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="${esc(gitasciiBase)}/light.svg">
+    <img alt="GitAscii Profile" src="${esc(gitasciiBase)}/dark.svg" width="100%">
+  </picture>
+  <br />
+  <sub>GitHub Wrapped by <a href="https://gitascii.com/">GitAscii</a>. <a href="https://gitascii.com/api/Gimshi?preset=1&amp;template=wrapped">Open the live preview</a>.</sub>
 </div>
 
 ## GitHub

@@ -1,4 +1,8 @@
 <div align="center">
+  <img src="https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif" alt="Banner" width="100%" />
+</div>
+
+<div align="center">
   <img src="assets/pixel-studio.svg" alt="Animated pixel-art studio banner for Gideon Miracle Sihombing" width="100%" />
 </div>
 
@@ -7,9 +11,21 @@ The monitor scrolls my latest public commits; the shelf holds a book for each la
 ## The city I built this year
 
 <div align="center">
-  <a href="https://gimshi.github.io/Gimshi/city/"><img src="assets/contribution-city.svg" alt="Isometric pixel-art city of my GitHub contributions: 17 contributions on 11 active days" width="100%" /></a>
+  <a href="https://gimshi.github.io/Gimshi/city/"><img src="assets/contribution-city.svg" alt="Isometric pixel-art city of my GitHub contributions: 21 contributions on 12 active days" width="100%" /></a>
   <br />
   <sub>Every building is a day; taller means more contributions. <a href="https://gimshi.github.io/Gimshi/city/">Open the city and hover a building</a> to see the day and the contribution count.</sub>
+</div>
+
+## GitHub Wrapped
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gimshi/Gimshi/gitascii/profiles/default/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gimshi/Gimshi/gitascii/profiles/default/light.svg">
+    <img alt="GitAscii Profile" src="https://raw.githubusercontent.com/gimshi/Gimshi/gitascii/profiles/default/dark.svg" width="100%">
+  </picture>
+  <br />
+  <sub>GitHub Wrapped by <a href="https://gitascii.com/">GitAscii</a>. <a href="https://gitascii.com/api/Gimshi?preset=1&amp;template=wrapped">Open the live preview</a>.</sub>
 </div>
 
 ## GitHub
@@ -29,7 +45,7 @@ The monitor scrolls my latest public commits; the shelf holds a book for each la
 </table>
 
 <div align="center">
-  <img src="assets/stats.svg" alt="Statistics: 17 contributions, 294 public commits, 0 stars, 3 day best streak" width="100%" />
+  <img src="assets/stats.svg" alt="Statistics: 21 contributions, 297 public commits, 0 stars, 3 day best streak" width="100%" />
 </div>
 
 ## Projects
@@ -54,5 +70,5 @@ The monitor scrolls my latest public commits; the shelf holds a book for each la
 </table>
 
 <div align="center">
-  <sub><a href="https://github.com/Gimshi">GitHub</a> · Last built 25 Dec 2026</sub>
+  <sub><a href="https://github.com/Gimshi">GitHub</a> · Last built 27 Dec 2026</sub>
 </div>

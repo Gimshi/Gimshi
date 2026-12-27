@@ -1,7 +1,8 @@
-// Isometric voxel-style contribution city. Every day of the public contribution
-// calendar becomes one plot. A day with contributions becomes a tower.
+// Isometric voxel-style contribution city at night. Every day of the public
+// contribution calendar becomes one plot. A day with contributions becomes a
+// tower lit with neon colours and warm windows.
 
-import { clamp, esc, hashStr, mix, pixelText, truncateAscii } from './theme.mjs';
+import { clamp, esc, hashStr, pixelText, truncateAscii } from './theme.mjs';
 
 const W = 1200;
 const H = 620;
@@ -15,31 +16,43 @@ const SLAB_DEPTH = 10;
 const ORIGIN_X = 452;
 
 const C = {
-  bgA: '#0b3b37',
-  bgB: '#04191c',
-  border: '#1c625c',
-  tileA: '#0e5853',
-  tileB: '#0b4b47',
-  tileLine: '#0a3f3c',
-  plinthLeft: '#0a4341',
-  plinthRight: '#073536',
-  top: '#8bf6df',
-  left: '#3bcbb2',
-  right: '#168f86',
-  band: '#0e716b',
-  corner: '#b9fff0',
-  windowOn: '#dcfff6',
+  bgA: '#141033',
+  bgB: '#06051a',
+  border: '#3a2f7d',
+  tileA: '#1c1950',
+  tileB: '#171443',
+  tileLine: '#100e32',
+  plinthLeft: '#1b1750',
+  plinthRight: '#120f3a',
+  plinthEdge: '#07061c',
+  shadow: '#050418',
+  corner: '#ffffff',
+  windowOn: '#eaf6ff',
   windowWarm: '#ffd166',
-  windowOff: '#0b6660',
-  accent: '#6ff2d6',
-  ink: '#eafff8',
-  muted: '#82d4c8',
-  dim: '#4e9e95',
+  windowPink: '#ff8ad8',
+  accent: '#ffb454',
+  ink: '#f6f2ff',
+  muted: '#c3b8ff',
+  dim: '#8b7fd6',
   warm: '#ffd166',
-  tree: '#2bb89f',
-  treeLight: '#9bffe9',
-  trunk: '#1a5b4b',
+  dot: '#6b5bd6',
+  star: '#dfe6ff',
+  cloud: '#8f7fe6',
+  tree: '#ff7ac8',
+  treeLight: '#ffc6ea',
+  trunk: '#3d2a6b',
 };
+
+// Night-city neon families: violet, magenta, blue, amber, coral.
+const FAMILIES = [
+  { top: '#d9c2ff', left: '#9a7bff', right: '#5b3fd6', band: '#452fae', roof: '#f1e6ff', dark: '#2c1f7a' },
+  { top: '#ffc6ec', left: '#ff7ac8', right: '#c93b93', band: '#9c2a72', roof: '#ffe0f5', dark: '#6b1c50' },
+  { top: '#bfe9ff', left: '#5cb8ff', right: '#2a70e0', band: '#1f54b0', roof: '#e3f5ff', dark: '#163a80' },
+  { top: '#ffe3ad', left: '#ffb454', right: '#d9772b', band: '#a8581d', roof: '#fff3d6', dark: '#733a12' },
+  { top: '#ffd0c4', left: '#ff8a6b', right: '#e04a3c', band: '#ad352c', roof: '#ffe9e2', dark: '#7a241e' },
+];
+
+const WINDOW_LIGHTS = [C.windowWarm, C.windowOn, C.windowPink];
 
 function floorsFor(count) {
   if (!count || count <= 0) return 0;
@@ -91,42 +104,38 @@ function buildBuilding(cell, x, y, busiestDate) {
   const h = cell.floors * FLOOR_H;
   const seed = hashStr(cell.date);
   const isBusiest = cell.date === busiestDate;
-  const variant = !isBusiest && seed % 5 === 0;
-  const top = variant ? '#b4ffef' : C.top;
-  const left = variant ? '#58dcc5' : C.left;
-  const right = variant ? '#1ea89d' : C.right;
-  const band = variant ? '#158b84' : C.band;
+  const family = FAMILIES[seed % FAMILIES.length];
   const parts = [];
 
   // Soft shadow under the tower, still inside its plot.
   parts.push(
-    `<polygon points="${-BODY_W},0 0,${BODY_H} ${BODY_W},0 ${BODY_W},2 0,${BODY_H + 2} ${-BODY_W},2" fill="#052a2a" opacity="0.55"/>`,
+    `<polygon points="${-BODY_W},0 0,${BODY_H} ${BODY_W},0 ${BODY_W},2 0,${BODY_H + 2} ${-BODY_W},2" fill="${C.shadow}" opacity="0.55"/>`,
   );
 
   // Left, right and top faces.
   parts.push(
-    `<polygon points="${-BODY_W},${-h} 0,${-h + BODY_H} 0,${BODY_H} ${-BODY_W},0" fill="${left}"/>`,
+    `<polygon points="${-BODY_W},${-h} 0,${-h + BODY_H} 0,${BODY_H} ${-BODY_W},0" fill="${family.left}"/>`,
   );
   parts.push(
-    `<polygon points="0,${-h + BODY_H} ${BODY_W},${-h} ${BODY_W},0 0,${BODY_H}" fill="${right}"/>`,
+    `<polygon points="0,${-h + BODY_H} ${BODY_W},${-h} ${BODY_W},0 0,${BODY_H}" fill="${family.right}"/>`,
   );
   parts.push(
-    `<polygon points="0,${-h - BODY_H} ${BODY_W},${-h} 0,${-h + BODY_H} ${-BODY_W},${-h}" fill="${top}"/>`,
+    `<polygon points="0,${-h - BODY_H} ${BODY_W},${-h} 0,${-h + BODY_H} ${-BODY_W},${-h}" fill="${family.top}"/>`,
   );
   parts.push(
-    `<polygon points="0,${-h - BODY_H + 2} ${BODY_W - 4},${-h - 1} 0,${-h + BODY_H - 2} ${-BODY_W + 4},${-h + 1}" fill="#d9fff5" opacity="0.3"/>`,
+    `<polygon points="0,${-h - BODY_H + 2} ${BODY_W - 4},${-h - 1} 0,${-h + BODY_H - 2} ${-BODY_W + 4},${-h + 1}" fill="${family.roof}" opacity="0.35"/>`,
   );
 
   // One horizontal seam per floor.
   for (let f = 1; f < cell.floors; f++) {
     const v = f * FLOOR_H;
     parts.push(
-      `<polyline points="${-BODY_W},${-v} 0,${-v + BODY_H} ${BODY_W},${-v}" fill="none" stroke="${band}" stroke-width="1.5" opacity="0.9"/>`,
+      `<polyline points="${-BODY_W},${-v} 0,${-v + BODY_H} ${BODY_W},${-v}" fill="none" stroke="${family.band}" stroke-width="1.5" opacity="0.9"/>`,
     );
   }
   // A thin highlight on the front corner.
   parts.push(
-    `<line x1="0" y1="${-h + BODY_H}" x2="0" y2="${BODY_H}" stroke="${C.corner}" stroke-width="1" opacity="0.22"/>`,
+    `<line x1="0" y1="${-h + BODY_H}" x2="0" y2="${BODY_H}" stroke="${C.corner}" stroke-width="1" opacity="0.25"/>`,
   );
 
   // Windows: deterministic lit and unlit pixels on both faces.
@@ -136,8 +145,8 @@ function buildBuilding(cell, x, y, busiestDate) {
     for (let side = 0; side < 2; side++) {
       const wn = hashStr(`${cell.date}:${f}:${side}`);
       const lit = wn % 100 < litChance;
-      const warm = (wn >>> 8) % 6 === 0;
-      const fill = lit ? (warm ? C.windowWarm : C.windowOn) : C.windowOff;
+      const light = WINDOW_LIGHTS[(wn >>> 8) % WINDOW_LIGHTS.length];
+      const fill = lit ? light : family.dark;
       const xw = side === 0 ? -7 : 4;
       const yw = -v1 + 5;
       let animate = '';
@@ -147,7 +156,7 @@ function buildBuilding(cell, x, y, busiestDate) {
         animate = `<animate attributeName="opacity" values="1;0.35;1" dur="${dur.toFixed(1)}s" begin="${begin.toFixed(1)}s" repeatCount="indefinite"/>`;
       }
       parts.push(
-        `<rect x="${xw}" y="${yw}" width="3" height="4" fill="${fill}" opacity="${lit ? 1 : 0.55}">${animate}</rect>`,
+        `<rect x="${xw}" y="${yw}" width="3" height="4" fill="${fill}" opacity="${lit ? 1 : 0.7}">${animate}</rect>`,
       );
     }
   }
@@ -156,13 +165,13 @@ function buildBuilding(cell, x, y, busiestDate) {
   if (cell.floors >= 5 && seed % 2 === 0) {
     const yb = -h - 1;
     parts.push(
-      `<polygon points="-4,${yb - 5} 0,${yb - 3} 0,${yb + 2} -4,${yb}" fill="#2aa99a"/>`,
+      `<polygon points="-4,${yb - 5} 0,${yb - 3} 0,${yb + 2} -4,${yb}" fill="${family.dark}"/>`,
     );
     parts.push(
-      `<polygon points="0,${yb - 3} 4,${yb - 5} 4,${yb} 0,${yb + 2}" fill="#157e78"/>`,
+      `<polygon points="0,${yb - 3} 4,${yb - 5} 4,${yb} 0,${yb + 2}" fill="${family.right}"/>`,
     );
     parts.push(
-      `<polygon points="0,${yb - 7} 4,${yb - 5} 0,${yb - 3} -4,${yb - 5}" fill="#c4fff2"/>`,
+      `<polygon points="0,${yb - 7} 4,${yb - 5} 0,${yb - 3} -4,${yb - 5}" fill="${family.roof}"/>`,
     );
   }
 
@@ -170,7 +179,7 @@ function buildBuilding(cell, x, y, busiestDate) {
   const hasBeacon = isBusiest || (cell.floors >= 7 && seed % 3 === 0);
   if (hasBeacon) {
     const poleTop = -h - BODY_H - 13;
-    parts.push(`<rect x="-1" y="${poleTop}" width="2" height="15" fill="#9bffe9"/>`);
+    parts.push(`<rect x="-1" y="${poleTop}" width="2" height="15" fill="${C.star}"/>`);
     const dur = 1.6 + (seed % 9) / 10;
     const begin = (seed % 7) / 10;
     parts.push(
@@ -197,8 +206,8 @@ function buildTree(cell, x, y) {
   </g>`;
 }
 
-export function renderCity({ days, stats, username, theme, generatedAt = new Date() }) {
-  const accent = theme?.accent || C.accent;
+export function renderCity({ days, stats, username, generatedAt = new Date() }) {
+  const accent = C.accent;
   const cells = days.map((day, index) => ({
     ...day,
     col: Math.floor(index / 7),
@@ -239,7 +248,7 @@ export function renderCity({ days, stats, username, theme, generatedAt = new Dat
     <polygon points="${leftCorner.x},${leftCorner.y} ${bottomCorner.x},${bottomCorner.y} ${bottomCorner.x},${bottomCorner.y + SLAB_DEPTH} ${leftCorner.x},${leftCorner.y + SLAB_DEPTH}" fill="${C.plinthLeft}"/>
     <polygon points="${bottomCorner.x},${bottomCorner.y} ${rightCorner.x},${rightCorner.y} ${rightCorner.x},${rightCorner.y + SLAB_DEPTH} ${bottomCorner.x},${bottomCorner.y + SLAB_DEPTH}" fill="${C.plinthRight}"/>
     <polygon points="${topCorner.x},${topCorner.y} ${rightCorner.x},${rightCorner.y} ${bottomCorner.x},${bottomCorner.y} ${leftCorner.x},${leftCorner.y}" fill="${C.tileB}" stroke="${C.tileLine}" stroke-width="2"/>
-    <polyline points="${leftCorner.x},${leftCorner.y + SLAB_DEPTH} ${bottomCorner.x},${bottomCorner.y + SLAB_DEPTH} ${rightCorner.x},${rightCorner.y + SLAB_DEPTH}" fill="none" stroke="#051f20" stroke-width="3" opacity="0.7"/>
+    <polyline points="${leftCorner.x},${leftCorner.y + SLAB_DEPTH} ${bottomCorner.x},${bottomCorner.y + SLAB_DEPTH} ${rightCorner.x},${rightCorner.y + SLAB_DEPTH}" fill="none" stroke="${C.plinthEdge}" stroke-width="3" opacity="0.7"/>
   `;
 
   const tileSvg = [];
@@ -256,7 +265,7 @@ export function renderCity({ days, stats, username, theme, generatedAt = new Dat
         objects.push({ depth: cell.col + cell.row, col: cell.col, kind: 'tree', cell, x, y });
       }
       tileSvg.push(
-        `<rect x="${x - 1}" y="${y - 1}" width="2" height="2" fill="#1c6f66" opacity="0.55"/>`,
+        `<rect x="${x - 1}" y="${y - 1}" width="2" height="2" fill="${C.dot}" opacity="0.5"/>`,
       );
     }
   }
@@ -280,7 +289,7 @@ export function renderCity({ days, stats, username, theme, generatedAt = new Dat
     .map(([text, fill], index) => pixelText(text, 56, 286 + index * 26, { scale: 2, fill }))
     .join('');
 
-  const legendColors = ['#0b4b47', '#0f6b62', '#1b9186', '#48cdb5', '#9bffe9'];
+  const legendColors = ['#1b1750', '#3b2f9e', '#6a4be0', '#ff7ac8', '#ffe08a'];
   const legend = `
     ${pixelText('LESS', 56, 566, { scale: 1, fill: C.dim })}
     ${legendColors
@@ -293,48 +302,57 @@ export function renderCity({ days, stats, username, theme, generatedAt = new Dat
   const stars = [
     [712, 36, 2, 0.4, 3.1],
     [766, 78, 2, 1.2, 2.6],
+    [836, 52, 2, 0.7, 3.4],
     [884, 38, 3, 2.0, 3.6],
     [948, 92, 2, 0.9, 2.9],
+    [1006, 60, 2, 1.5, 3.8],
     [1080, 44, 2, 1.7, 3.3],
     [1136, 104, 3, 0.2, 2.4],
+    [636, 88, 2, 2.4, 3.2],
+    [1168, 58, 2, 1.0, 2.8],
   ];
   const starSvg = stars
     .map(
       ([x, y, size, begin, dur]) =>
-        `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="#8fe6d7" opacity="0.6"><animate attributeName="opacity" values="0.7;0.12;0.7" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></rect>`,
+        `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="${C.star}" opacity="0.7"><animate attributeName="opacity" values="0.8;0.15;0.8" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></rect>`,
     )
     .join('');
 
-  const themeBgA = mix(C.bgA, theme?.accent || C.accent, 0.05);
   const titleId = 'cityTitle';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${titleId} cityDesc">
   <title id="${titleId}">The city I built this year: ${esc(totalText)} contributions</title>
-  <desc id="cityDesc">An isometric pixel-art city. Every building is one day of GitHub contributions. Taller buildings mean more contributions. ${esc(stats.total)} contributions on ${esc(stats.activeDays)} active days. Busiest day: ${esc(stats.busiest.date)} with ${esc(stats.busiest.count)} contributions.</desc>
+  <desc id="cityDesc">An isometric pixel-art city at night. Every building is one day of GitHub contributions. Taller buildings mean more contributions. ${esc(stats.total)} contributions on ${esc(stats.activeDays)} active days. Busiest day: ${esc(stats.busiest.date)} with ${esc(stats.busiest.count)} contributions.</desc>
   <defs>
     <linearGradient id="cityBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${themeBgA}"/>
-      <stop offset="0.55" stop-color="#072b29"/>
+      <stop offset="0" stop-color="${C.bgA}"/>
+      <stop offset="0.55" stop-color="#1d1550"/>
       <stop offset="1" stop-color="${C.bgB}"/>
     </linearGradient>
     <linearGradient id="cityFade" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.05"/>
       <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <radialGradient id="cityGlow" cx="0.62" cy="0.72" r="0.6">
+      <stop offset="0" stop-color="#ff7ac8" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#6a4be0" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
     <pattern id="cityDots" width="32" height="32" patternUnits="userSpaceOnUse">
-      <rect x="0" y="0" width="2" height="2" fill="#2d8c81" opacity="0.28"/>
-      <rect x="16" y="16" width="1" height="1" fill="#2d8c81" opacity="0.2"/>
+      <rect x="0" y="0" width="2" height="2" fill="${C.dot}" opacity="0.28"/>
+      <rect x="16" y="16" width="1" height="1" fill="${C.dot}" opacity="0.2"/>
     </pattern>
   </defs>
   <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="24" fill="url(#cityBg)" stroke="${C.border}" stroke-width="2"/>
+  <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="24" fill="url(#cityGlow)"/>
   <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="24" fill="url(#cityDots)"/>
   <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="24" fill="url(#cityFade)"/>
   ${starSvg}
   <g opacity="0.6">
     <animateTransform attributeName="transform" type="translate" values="0 0;22 0;0 0" dur="24s" repeatCount="indefinite"/>
-    <rect x="806" y="126" width="54" height="6" fill="#7fd9cc" opacity="0.08"/>
-    <rect x="820" y="120" width="30" height="6" fill="#7fd9cc" opacity="0.08"/>
-    <rect x="1064" y="170" width="42" height="6" fill="#7fd9cc" opacity="0.07"/>
-    <rect x="1076" y="164" width="22" height="6" fill="#7fd9cc" opacity="0.07"/>
+    <rect x="806" y="126" width="54" height="6" fill="${C.cloud}" opacity="0.1"/>
+    <rect x="820" y="120" width="30" height="6" fill="${C.cloud}" opacity="0.1"/>
+    <rect x="1064" y="170" width="42" height="6" fill="${C.cloud}" opacity="0.09"/>
+    <rect x="1076" y="164" width="22" height="6" fill="${C.cloud}" opacity="0.09"/>
   </g>
 
   <!-- heading and statistics -->
@@ -343,7 +361,7 @@ export function renderCity({ days, stats, username, theme, generatedAt = new Dat
   ${pixelText(totalText, 56, 132, { scale: bigScale, fill: C.ink })}
   ${pixelText('CONTRIBUTIONS', 56, 228, { scale: 2, fill: accent })}
   ${pixelText('LAST 12 MONTHS', 56, 252, { scale: 2, fill: C.muted })}
-  <rect x="56" y="270" width="230" height="2" fill="#2a786f"/>
+  <rect x="56" y="270" width="230" height="2" fill="${C.border}"/>
   <rect x="56" y="270" width="44" height="2" fill="${accent}"/>
   ${statSvg}
   ${legend}
@@ -358,7 +376,7 @@ export function renderCity({ days, stats, username, theme, generatedAt = new Dat
   </g>
 
   ${pixelText(userLabel, 1152, 592, { scale: 1, fill: C.dim, anchor: 'end' })}
-  <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="24" fill="none" stroke="#2b7c73" stroke-width="1.5" opacity="0.6"/>
+  <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="24" fill="none" stroke="#5a49b8" stroke-width="1.5" opacity="0.6"/>
 </svg>
 `;
 }

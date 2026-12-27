@@ -14,7 +14,7 @@ export function renderCityPage({ citySvg, username, stats }) {
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  html { background: #04191c; }
+  html { background: #06051a; }
   body {
     margin: 0;
     min-height: 100vh;
@@ -24,13 +24,13 @@ export function renderCityPage({ citySvg, username, stats }) {
     justify-content: center;
     gap: 14px;
     padding: 20px 12px 32px;
-    background: radial-gradient(1100px 520px at 50% 0%, rgba(30, 120, 108, 0.28), transparent 65%), #04191c;
-    color: #eafff8;
+    background: radial-gradient(1100px 520px at 50% 0%, rgba(106, 75, 224, 0.32), transparent 65%), #06051a;
+    color: #f6f2ff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   }
   header { text-align: center; }
   h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 30px); letter-spacing: -0.01em; }
-  p { margin: 0; color: #8fd2c7; font-size: clamp(12px, 1.6vw, 15px); }
+  p { margin: 0; color: #c3b8ff; font-size: clamp(12px, 1.6vw, 15px); }
   .stage { position: relative; width: min(1200px, 100%); border-radius: 24px; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45); }
   .stage > svg { display: block; width: 100%; height: auto; border-radius: 24px; }
   .stage g[data-tip] { cursor: pointer; }
@@ -44,17 +44,17 @@ export function renderCityPage({ citySvg, username, stats }) {
     transition: opacity 0.12s ease;
     padding: 8px 11px;
     border-radius: 10px;
-    border: 1px solid #2f9589;
-    background: #06201f;
-    color: #eafff8;
+    border: 1px solid #6a5be0;
+    background: #120d33;
+    color: #f6f2ff;
     font: 13px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     white-space: nowrap;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   }
-  #tip strong { color: #6ff2d6; font-weight: 600; }
-  #tip small { display: block; margin-top: 2px; color: #8fd2c7; font-size: 11px; }
-  footer { color: #5f8f88; font-size: 12px; text-align: center; }
-  footer a { color: #9fd8cf; text-decoration: none; }
+  #tip strong { color: #ffd166; font-weight: 600; }
+  #tip small { display: block; margin-top: 2px; color: #c3b8ff; font-size: 11px; }
+  footer { color: #8b7fd6; font-size: 12px; text-align: center; }
+  footer a { color: #d9c8ff; text-decoration: none; }
   footer a:hover { text-decoration: underline; }
 </style>
 </head>
