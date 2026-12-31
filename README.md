@@ -5,7 +5,7 @@
 ## The city I built this year
 
 <div align="center">
-  <a href="https://gimshi.github.io/Gimshi/city/"><img src="assets/contribution-city.svg" alt="Isometric pixel-art city of my GitHub contributions: 22 contributions on 12 active days" width="100%" /></a>
+  <a href="https://gimshi.github.io/Gimshi/city/"><img src="assets/contribution-city.svg" alt="Isometric pixel-art city of my GitHub contributions: 38 contributions on 15 active days" width="100%" /></a>
   <br />
   <sub>Every building is a day; taller means more contributions. <a href="https://gimshi.github.io/Gimshi/city/">Open the city and hover a building</a> to see the day and the contribution count.</sub>
 </div>
